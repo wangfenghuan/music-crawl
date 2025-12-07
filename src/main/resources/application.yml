@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: music-crawler
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    password: e628L1..3K220
+    username: root
+    url: jdbc:mysql://47.95.35.178:3306/music
+
+logging:
+  level:
+    com.wfh.music.music.service: DEBUG
+    com.wfh.music.music.controller: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+api:
+  signature:
+    enabled: true                    # 是否启用认证
+    api-key: music-api-key-123456   # API Key方式（推荐，简单）
+    app-key: music-app-key          # 签名认证方式 - AppKey
+    app-secret: music-app-secret-123456  # 签名认证方式 - AppSecret
+    timestamp-validity: 300000      # 签名有效期（毫秒）
+
+playwright:
+  headless: true
+  slow-mo: 50
+  timeout: 30000
+
+crawler:
+  retry-count: 3
+  retry-delay: 1000
+  max-songs: 50
